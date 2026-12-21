@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1102: Amber Bimetallic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas" width="1200" height="720"></canvas>
+
+    <!-- Top Gameplay HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-badge" id="hud-level">LEVEL 1: AMBER AWAKENING</div>
+        <div class="hud-objective" id="hud-objective">Objective: Heat strip to target &amp; align mirror</div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-stat">
+          <span class="label">TEMP</span>
+          <span class="value" id="hud-temp">25°C</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">TARGET</span>
+          <span class="value" id="hud-target">120°C ±8°C</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">STATE</span>
+          <span class="value state-badge" id="hud-thermal-state">UNDERHEATED</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">BEND</span>
+          <span class="value" id="hud-bend">0.0°</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">MIRROR</span>
+          <span class="value" id="hud-mirror">0°</span>
+        </div>
+        <div class="hud-stat" id="hud-resin-wrap">
+          <span class="label">HARDENING</span>
+          <span class="value" id="hud-resin">0%</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">CIRCUIT</span>
+          <span class="value" id="hud-circuit">0 / 2</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-mute" class="icon-btn" title="Toggle Audio">🔊</button>
+        <button id="btn-restart-hud" class="hud-btn" title="Restart (R)">Restart</button>
+        <button id="btn-pause-hud" class="hud-btn" title="Pause (Esc)">Pause</button>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu-main" class="overlay">
+      <div class="panel menu-panel">
+        <div class="game-id">G1102 // SIMULATION</div>
+        <h1 class="game-title">AMBER BIMETALLIC</h1>
+        <p class="game-subtitle">Bend thermal strips across fossilized amber mechanisms to trip circuit latches at exact heat thresholds.</p>
+        <div class="menu-buttons">
+          <button id="btn-start" class="primary-btn">Start Game</button>
+          <button id="btn-level-select" class="secondary-btn">Level Selection</button>
+          <button id="btn-instructions" class="secondary-btn">Instructions</button>
+          <button id="btn-controls" class="secondary-btn">Controls</button>
+          <button id="btn-credits" class="secondary-btn">Credits</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selection -->
+    <div id="menu-levels" class="overlay hidden">
+      <div class="panel">
+        <h2>Level Selection</h2>
+        <div class="level-cards">
+          <div class="level-card">
+            <h3>Level 1: Amber Awakening</h3>
+            <p>Learn bimetallic thermal bending, exact heat thresholds, and 45° mirror alignment.</p>
+            <button id="btn-play-l1" class="primary-btn">Play Level 1</button>
+          </div>
+          <div class="level-card" id="card-l2">
+            <h3>Level 2: The Hardening Depths</h3>
+            <p>Multiple thermal strips, tighter tolerances, and moving amber-resin hazards.</p>
+            <button id="btn-play-l2" class="primary-btn">Play Level 2</button>
+          </div>
+        </div>
+        <button class="secondary-btn back-to-menu">Back to Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div id="menu-instructions" class="overlay hidden">
+      <div class="panel">
+        <h2>How to Play</h2>
+        <ul class="info-list">
+          <li><strong>Bimetallic Strips:</strong> Each strip bonds two metals with different thermal expansion rates. Heating bends the strip; cooling reverses it.</li>
+          <li><strong>Exact Heat Thresholds:</strong> Circuit latches only engage when the strip is within the target temperature tolerance.</li>
+          <li><strong>Mirror Panels:</strong> Click switches or press <kbd>Space</kbd>/<kbd>E</kbd> to rotate mirrors by 45° and route the amber light beam to circuit sensors.</li>
+          <li><strong>Resin Hazards (Level 2):</strong> Avoid falling amber-resin drips. Contact hardens the strip, slowing movement and locking it at 100%.</li>
+        </ul>
+        <button class="secondary-btn back-to-menu">Back to Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div id="menu-controls" class="overlay hidden">
+      <div class="panel">
+        <h2>Controls</h2>
+        <div class="controls-grid">
+          <div><kbd>W</kbd> / <kbd>↑</kbd></div><div>Increase heating on selected strip</div>
+          <div><kbd>S</kbd> / <kbd>↓</kbd></div><div>Cool down selected strip</div>
+          <div><kbd>A</kbd> / <kbd>←</kbd></div><div>Select previous mechanism</div>
+          <div><kbd>D</kbd> / <kbd>→</kbd></div><div>Select next mechanism</div>
+          <div><kbd>Space</kbd> / <kbd>E</kbd></div><div>Activate selected switch / rotate mirror 45°</div>
+          <div><kbd>Mouse Click</kbd></div><div>Select strip or toggle switch/mirror</div>
+          <div><kbd>R</kbd></div><div>Restart current level</div>
+          <div><kbd>Esc</kbd></div><div>Pause / Resume</div>
+        </div>
+        <button class="secondary-btn back-to-menu">Back to Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Credits -->
+    <div id="menu-credits" class="overlay hidden">
+      <div class="panel">
+        <h2>Credits</h2>
+        <p><strong>G1102: Amber Bimetallic</strong></p>
+        <p>Built from scratch with HTML5 Canvas, CSS3, and Vanilla JavaScript.</p>
+        <p>Procedural Web Audio synthesis &amp; custom bimetallic physics simulation.</p>
+        <button class="secondary-btn back-to-menu">Back to Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="menu-pause" class="overlay hidden">
+      <div class="panel">
+        <h2>Simulation Paused</h2>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="primary-btn">Resume</button>
+          <button id="btn-restart-pause" class="secondary-btn">Restart Level</button>
+          <button id="btn-menu-pause" class="secondary-btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="menu-victory" class="overlay hidden">
+      <div class="panel">
+        <h2 class="victory-title">Circuit Activated!</h2>
+        <p id="victory-level-name">Level Complete</p>
+        <div class="summary-box">
+          <div>Completion Time: <strong id="victory-time">0.0s</strong></div>
+          <div id="victory-summary">All circuit latches engaged within thermal tolerance.</div>
+        </div>
+        <div class="menu-buttons">
+          <button id="btn-next-level" class="primary-btn">Next Level</button>
+          <button id="btn-replay" class="secondary-btn">Replay Level</button>
+          <button id="btn-menu-victory" class="secondary-btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Defeat Screen -->
+    <div id="menu-defeat" class="overlay hidden">
+      <div class="panel">
+        <h2 class="defeat-title">Mechanism Blocked</h2>
+        <p id="defeat-reason">Critical thermal strip permanently hardened by amber resin.</p>
+        <div class="menu-buttons">
+          <button id="btn-restart-defeat" class="primary-btn">Restart Level</button>
+          <button id="btn-menu-defeat" class="secondary-btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Engine & Utilities -->
+  <script src="js/engine/Timer.js"></script>
+  <script src="js/engine/Collision.js"></script>
+  <script src="js/engine/ParticleSystem.js"></script>
+  <script src="js/AudioManager.js"></script>
+
+  <!-- Entities -->
+  <script src="js/entities/ThermalStrip.js"></script>
+  <script src="js/entities/CircuitNode.js"></script>
+  <script src="js/entities/MirrorPanel.js"></script>
+  <script src="js/entities/Switch.js"></script>
+  <script src="js/entities/ResinDrip.js"></script>
+
+  <!-- Systems -->
+  <script src="js/systems/ThermalSystem.js"></script>
+  <script src="js/systems/BimetallicSystem.js"></script>
+  <script src="js/systems/MirrorSystem.js"></script>
+  <script src="js/systems/CircuitSystem.js"></script>
+  <script src="js/systems/ResinSystem.js"></script>
+
+  <!-- Levels -->
+  <script src="js/levels/Level1.js"></script>
+  <script src="js/levels/Level2.js"></script>
+  <script src="js/levels/LevelManager.js"></script>
+
+  <!-- Core -->
+  <script src="js/Input.js"></script>
+  <script src="js/Renderer.js"></script>
+  <script src="js/UI.js"></script>
+  <script src="js/Game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
