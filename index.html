@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>G1102: Amber Bimetallic</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="../GameTutor/tutor.css" />
 </head>
 <body>
   <div id="game-container">
@@ -205,5 +206,16 @@
   <script src="js/UI.js"></script>
   <script src="js/Game.js"></script>
   <script src="js/main.js"></script>
+  <script defer src="../GameTutor/TutorKnowledge.js"></script>
+  <script defer src="../GameTutor/TutorUI.js"></script>
+  <script defer src="../GameTutor/GameTutor.js"></script>
+  <script defer src="../GameTutor/adapters/AmberBimetallicAdapter.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof GameTutor !== "undefined" && typeof AmberBimetallicAdapter !== "undefined") {
+        new GameTutor("amber-bimetallic", new AmberBimetallicAdapter());
+      }
+    });
+  </script>
 </body>
 </html>
