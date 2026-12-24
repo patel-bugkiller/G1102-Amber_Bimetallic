@@ -20,9 +20,9 @@ function createLevel2() {
         y: 350,
         length: 135,
         targetTemp: 145,
-        tolerance: 6,
-        heatRate: 52,
-        coolRate: 46
+        tolerance: 10,
+        heatRate: 46,
+        coolRate: 42
       }),
       new ThermalStrip({
         id: 'strip-b',
@@ -31,9 +31,9 @@ function createLevel2() {
         y: 340,
         length: 135,
         targetTemp: 175,
-        tolerance: 6,
-        heatRate: 54,
-        coolRate: 46
+        tolerance: 10,
+        heatRate: 48,
+        coolRate: 42
       })
     ],
     mirrors: [
@@ -100,35 +100,24 @@ function createLevel2() {
     resinDrips: [
       new ResinDrip({
         id: 'drip-1',
-        x: 240,
+        x: 250,
         y: 95,
-        speedY: 105,
-        swayAmp: 35,
-        swayFreq: 1.8,
+        speedY: 45,
+        swayAmp: 25,
+        swayFreq: 1.4,
         maxY: 680,
-        hardeningAmount: 25
+        hardeningAmount: 5
       }),
       new ResinDrip({
         id: 'drip-2',
-        x: 690,
+        x: 700,
         y: 95,
-        speedY: 125,
-        swayAmp: 42,
-        swayFreq: 2.2,
-        phaseOffset: 1.5,
+        speedY: 50,
+        swayAmp: 28,
+        swayFreq: 1.6,
+        phaseOffset: 1.8,
         maxY: 680,
-        hardeningAmount: 25
-      }),
-      new ResinDrip({
-        id: 'drip-3',
-        x: 490,
-        y: 95,
-        speedY: 95,
-        swayAmp: 20,
-        swayFreq: 1.4,
-        phaseOffset: 0.8,
-        maxY: 680,
-        hardeningAmount: 20
+        hardeningAmount: 5
       })
     ]
   };
